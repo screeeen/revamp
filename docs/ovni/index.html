@@ -1,12 +1,12 @@
 <!doctype html>
-<html lang="es">
+<html lang="pt-PT">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>OVNI — juego de Mega Drive en el navegador | Screen Implosion</title>
+    <title>OVNI — jogo de Mega Drive no navegador | Screen Implosion</title>
     <meta
       name="description"
-      content="OVNI, un juego de laberintos para Sega Mega Drive de Screen Implosion. Juégalo gratis en el navegador con teclado, mando o controles táctiles."
+      content="OVNI, um jogo de labirintos para Sega Mega Drive da Screen Implosion. Joga grátis no navegador com teclado, comando ou controlos táteis."
     />
     <link rel="canonical" href="https://screenimplosion.com/ovni/" />
 
@@ -27,15 +27,15 @@
     <link rel="manifest" href="/site.webmanifest" />
 
     <meta property="og:site_name" content="Screen Implosion" />
-    <meta property="og:locale" content="es_ES" />
+    <meta property="og:locale" content="pt_PT" />
     <meta property="og:type" content="website" />
     <meta
       property="og:title"
-      content="OVNI — juego de Mega Drive en el navegador | Screen Implosion"
+      content="OVNI — jogo de Mega Drive no navegador | Screen Implosion"
     />
     <meta
       property="og:description"
-      content="OVNI, un juego de laberintos para Sega Mega Drive de Screen Implosion. Juégalo gratis en el navegador con teclado, mando o controles táctiles."
+      content="OVNI, um jogo de labirintos para Sega Mega Drive da Screen Implosion. Joga grátis no navegador com teclado, comando ou controlos táteis."
     />
     <meta property="og:url" content="https://screenimplosion.com/ovni/" />
     <meta
@@ -51,11 +51,11 @@
     <meta name="twitter:creator" content="@screeeen" />
     <meta
       name="twitter:title"
-      content="OVNI — juego de Mega Drive en el navegador | Screen Implosion"
+      content="OVNI — jogo de Mega Drive no navegador | Screen Implosion"
     />
     <meta
       name="twitter:description"
-      content="OVNI, un juego de laberintos para Sega Mega Drive de Screen Implosion. Juégalo gratis en el navegador con teclado, mando o controles táctiles."
+      content="OVNI, um jogo de labirintos para Sega Mega Drive da Screen Implosion. Joga grátis no navegador com teclado, comando ou controlos táteis."
     />
     <meta
       name="twitter:image"
@@ -100,10 +100,10 @@
             "@type": "VideoGame",
             "@id": "https://screenimplosion.com/ovni/#game",
             "name": "OVNI",
-            "description": "Juego de laberintos para Sega Mega Drive, jugable gratis en el navegador.",
+            "description": "Jogo de labirintos para Sega Mega Drive, para jogar grátis no navegador.",
             "url": "https://screenimplosion.com/ovni/",
             "image": ["https://screenimplosion.com/images/og-card.png"],
-            "inLanguage": "es",
+            "inLanguage": "pt-PT",
             "applicationCategory": "Game",
             "author": {
               "@id": "https://screenimplosion.com/#organization"
@@ -144,12 +144,12 @@
             "@type": "WebPage",
             "@id": "https://screenimplosion.com/ovni/#webpage",
             "url": "https://screenimplosion.com/ovni/",
-            "name": "OVNI — juego de Mega Drive en el navegador | Screen Implosion",
+            "name": "OVNI — jogo de Mega Drive no navegador | Screen Implosion",
             "isPartOf": {
               "@id": "https://screenimplosion.com/#website"
             },
-            "inLanguage": "es",
-            "dateModified": "2026-11-17",
+            "inLanguage": "pt-PT",
+            "dateModified": "2026-12-05",
             "mainEntity": {
               "@id": "https://screenimplosion.com/ovni/#game"
             },
@@ -160,280 +160,71 @@
         ]
       }
     </script>
-    <style>
-      /* Los colores del propio juego: el fondo es su color 0 de paleta y el
-     violeta es el de los muros del laberinto. */
-      :root {
-        --bg: #000000;
-        --ink: #987dfa;
-        --fg: #ffffff;
-        --dim: #8a8aa8;
-      }
-
-      * {
-        box-sizing: border-box;
-      }
-
-      html,
-      body {
-        margin: 0;
-        padding: 0;
-        background: var(--bg);
-        color: var(--fg);
-        font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-        -webkit-font-smoothing: antialiased;
-      }
-
-      main {
-        max-width: 1120px;
-        margin: 0 auto;
-        padding: 32px 16px 64px;
-      }
-
-      /* Emulador a la izquierda, controles a la derecha. Por debajo de
-         900px se apilan: el mando no compite con la pantalla en movil. */
-      .stage {
-        display: grid;
-        grid-template-columns: minmax(0, 1fr) 300px;
-        gap: 28px;
-        align-items: start;
-      }
-
-      @media (max-width: 900px) {
-        .stage {
-          grid-template-columns: minmax(0, 1fr);
-        }
-
-        /* Vertical, ocupando la pantalla. EmulatorJS dibuja su mando
-           tactil DENTRO del contenedor del juego
-           (.ejs_virtualGamepad_parent, absoluto con bottom:50px y 130px de
-           alto), asi que sobre un contenedor 4:3 se come medio juego.
-           Alargando el contenedor a la altura de la pantalla, el mando cae
-           en la banda negra de abajo.
-           El 120px descuenta el titulo que hay encima. */
-        #game {
-          aspect-ratio: auto;
-          height: calc(100vh - 92px); /* para navegadores sin dvh */
-          height: calc(100dvh - 92px);
-        }
-
-        /* La pieza que lo hace posible: el canvas sigue llenando el
-           contenedor -- no se toca su layout, que es lo que rompio el
-           intento anterior -- pero su CONTENIDO se ajusta sin deformarse.
-           handleResize() de EmulatorJS no mantiene la proporcion, solo
-           alterna clases, asi que sin esto el juego saldria estirado. */
-        /* Y el mando, pegado abajo del todo. Por defecto sus zonas van a
-           bottom:50px; bajarlas despeja mas hueco entre el juego y el. */
-        #game .ejs_virtualGamepad_left,
-        #game .ejs_virtualGamepad_right {
-          bottom: 16px;
-        }
-
-        #game .ejs_canvas {
-          object-fit: contain;
-          /* Y pegado arriba, no centrado: asi el juego queda en la mitad
-             de arriba y el mando solo en la de abajo, separados. Centrado
-             (lo que hace contain por defecto) el juego baja hacia los
-             controles y se juega incomodo. */
-          object-position: top;
-        }
-
-        /* El titulo ocupa menos en movil: todo lo que ahorra se lo lleva
-           el juego. */
-        h1 {
-          font-size: 28px;
-        }
-
-        main {
-          padding-top: 16px;
-        }
-      }
-
-      .pad svg {
-        width: 100%;
-        height: auto;
-        display: block;
-      }
-
-      .legend {
-        margin: 18px 0 0;
-        padding: 0;
-        list-style: none;
-        font-size: 13px;
-        line-height: 1.5;
-      }
-
-      .legend li {
-        display: flex;
-        gap: 10px;
-        padding: 7px 0;
-        border-bottom: 1px solid rgba(152, 125, 250, 0.18);
-      }
-
-      /* La tecla, dibujada como tecla. Ancho fijo para que la columna de
-         descripciones quede alineada. */
-      .key {
-        flex: 0 0 58px;
-        color: var(--ink);
-        border: 1px solid rgba(152, 125, 250, 0.5);
-        border-radius: 4px;
-        padding: 1px 0;
-        text-align: center;
-        font-size: 12px;
-        letter-spacing: 0.06em;
-      }
-
-      header {
-        margin-bottom: 24px;
-      }
-
-      h1 {
-        margin: 0;
-        font-size: clamp(32px, 9vw, 56px);
-        letter-spacing: 0.18em;
-        font-weight: 700;
-      }
-
-      .sub {
-        margin: 8px 0 0;
-        color: var(--ink);
-        letter-spacing: 0.14em;
-        font-size: 13px;
-        text-transform: uppercase;
-      }
-
-      /* 320x224 es la resolución real de la consola: 4:3 al presentarla. */
-      #game {
-        width: 100%;
-        aspect-ratio: 4 / 3;
-        background: #000;
-      }
-
-      .note {
-        margin: 20px 0 0;
-        color: var(--dim);
-        font-size: 13px;
-        line-height: 1.6;
-      }
-
-      h2 {
-        margin: 40px 0 12px;
-        font-size: 18px;
-        letter-spacing: 0.2em;
-        text-transform: uppercase;
-        color: var(--ink);
-        font-weight: 700;
-      }
-
-      table {
-        width: 100%;
-        border-collapse: collapse;
-        font-size: 18px;
-      }
-
-      td {
-        padding: 8px 0;
-        border-bottom: 1px solid rgba(152, 125, 250, 0.18);
-        vertical-align: top;
-      }
-
-      td:first-child {
-        width: 38%;
-        color: var(--ink);
-        white-space: nowrap;
-        padding-right: 16px;
-      }
-
-      footer {
-        margin-top: 48px;
-        color: var(--dim);
-        font-size: 14px;
-        line-height: 1.7;
-      }
-
-      a {
-        color: var(--ink);
-      }
-    </style>
+    <link rel="stylesheet" href="../css/site.css" />
   </head>
   <body>
-    <main>
-      <header>
-        <h1>ovni</h1>
-      </header>
-
-      <div class="stage">
-        <div id="game"></div>
-
-        <aside class="pad">
-          <h2 style="margin-top: 0">Controles</h2>
-          <svg viewBox="0 0 300 170" role="img" aria-labelledby="padT padD">
-            <title id="padT">
-              Mando con las teclas del teclado sobre cada boton
-            </title>
-            <desc id="padD">move</desc>
-            <g fill="none" stroke="#987dfa" stroke-width="2">
-              <rect x="6" y="26" width="288" height="116" rx="50" />
-              <!-- cruceta -->
-              <path
-                d="M62 44 h26 v26 h26 v26 h-26 v26 h-26 v-26 h-26 v-26 h26 z"
-              />
-              <!-- los tres botones, en arco como el mando real -->
-              <circle cx="178" cy="100" r="21" />
-              <circle cx="222" cy="84" r="21" />
-              <circle cx="266" cy="68" r="21" />
-            </g>
-            <g
-              text-anchor="middle"
-              font-family="ui-monospace, Menlo, Consolas, monospace"
-            >
-              <!-- flechas de la cruceta -->
-              <g font-size="13" fill="#8a8aa8">
-                <text x="75" y="60">&#9650;</text>
-                <text x="75" y="118">&#9660;</text>
-                <text x="48" y="89">&#9664;</text>
-                <text x="102" y="89">&#9654;</text>
-              </g>
-              <!-- la tecla dentro de cada boton -->
-              <g font-size="19" font-weight="700" fill="#ffffff">
-                <text x="178" y="107">A</text>
-                <text x="222" y="91">S</text>
-                <text x="266" y="75">D</text>
-              </g>
-              <!-- y el boton de consola que es, debajo y dentro del cuerpo -->
-              <g font-size="10" fill="#8a8aa8">
-                <text x="178" y="134">A</text>
-                <text x="222" y="118">B</text>
-                <text x="266" y="102">C</text>
-              </g>
-            </g>
-          </svg>
+    <div class="body-wrap">
+      <a href="../"><img class="logo" src="../images/sc_anim_glitch-2.gif" alt="Screen Implosion" width="210" height="127" /></a>
+      <ul class="nav">
+        <li><a href="../arena/">ARENA</a></li>
+        <li><a href="../surfize/">SURFIZE</a></li>
+        <li><a href="../desert/">DESERT PEEKABOO</a></li>
+        <li><a href="../downhill/">DOWNHILL*</a></li>
+        <li><a href="../output/">OUTPUT</a></li>
+      </ul>
+      <div class="three-columns play">
+        <div class="centro">
+          <div class="screen"><div id="game"></div></div>
+          <div class="pad">
+          <img src="../images/mega-controller-cut.png" alt="Comando da Mega Drive" width="414" height="317" decoding="async" />
+          <p class="pad-keys">Teclas A · S · D = botões A · B · C</p>
 
           <ul class="legend">
             <li>
               <span class="key">&#9664;&#9650;&#9660;&#9654;</span>
-              <span>move</span>
+              <span>mover</span>
             </li>
             <li>
               <span class="key">A</span>
-              <span>map</span>
+              <span>mapa</span>
             </li>
             <li>
               <span class="key">A+S</span>
-              <span>map reveal</span>
+              <span>revelar mapa</span>
             </li>
             <li>
               <span class="key">S</span>
-              <span>pathfinder</span>
+              <span>encontrar caminho</span>
             </li>
             <li>
               <span class="key">D</span>
-              <span>menu: sound on/off </span>
+              <span>menu: som ligado/desligado</span>
             </li>
           </ul>
-        </aside>
+          </div>
+        </div>
+        <div class="side-menu">
+          <h1>OVNI</h1>
+          <p>OVNI, um jogo de labirintos para Sega Mega Drive da Screen Implosion. Joga grátis no navegador com teclado, comando ou controlos táteis.</p>
+          <div class="inspired">
+            <p>Inspirado em</p>
+            <img src="../images/frank-logo.png" alt="Frank — The Journey of the UFO" width="414" height="414" decoding="async" />
+          </div>
+    <div class="footer" lang="en">
+      <h3>SCREEN IMPLOSION</h3>
+      <p>Screen Implosion is a games label and producer of classic arcade games with a contemporary twist. Screen Implosion was founded in 2015 in Berlin.</p>
+      <!--
+      <h3>SUBSCRIBE NOW</h3>
+      <form>
+        <label><input type="text" name="name" placeholder="your name"></label>
+        <input type="submit" value="Submit">
+      </form>
+      -->
+      <p>news, chronicles and easter eggs!!</p>&copy; 2026 SCREEN IMPLOSION
+    </div>
+        </div>
       </div>
-    </main>
+    </div>
 
     <script>
       // EmulatorJS se configura con globales antes de cargar su loader.

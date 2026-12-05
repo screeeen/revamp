@@ -144,7 +144,7 @@
             "@id": "https://screenimplosion.com/#website"
           },
           "inLanguage": "es",
-          "dateModified": "2026-11-17",
+          "dateModified": "2026-12-05",
           "mainEntity": {
             "@id": "https://screenimplosion.com/surfize-mega/#game"
           },
@@ -155,189 +155,24 @@
       ]
     }
     </script>
-    <style>
-      :root {
-        --bg: #333333;
-        --ink: #00ffff;
-        --fg: #ffffff;
-        --dim: #93a3a3;
-      }
-
-      * {
-        box-sizing: border-box;
-      }
-
-      html,
-      body {
-        margin: 0;
-        padding: 0;
-        background: var(--bg);
-        color: var(--fg);
-        font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-        -webkit-font-smoothing: antialiased;
-      }
-
-      main {
-        max-width: 1120px;
-        margin: 0 auto;
-        padding: 32px 16px 64px;
-      }
-
-      .stage {
-        display: grid;
-        grid-template-columns: minmax(0, 1fr) 300px;
-        gap: 28px;
-        align-items: start;
-      }
-
-      @media (max-width: 900px) {
-        .stage {
-          grid-template-columns: minmax(0, 1fr);
-        }
-
-        #game {
-          aspect-ratio: auto;
-          height: calc(100vh - 92px);
-          height: calc(100dvh - 92px);
-        }
-
-        #game .ejs_canvas {
-          object-fit: contain;
-          object-position: top;
-        }
-
-        #game .ejs_virtualGamepad_left,
-        #game .ejs_virtualGamepad_right {
-          bottom: 16px;
-        }
-
-        h1 {
-          font-size: 28px;
-        }
-
-        main {
-          padding-top: 16px;
-        }
-      }
-
-      .pad svg {
-        width: 100%;
-        height: auto;
-        display: block;
-      }
-
-      .legend {
-        margin: 18px 0 0;
-        padding: 0;
-        list-style: none;
-        font-size: 13px;
-        line-height: 1.5;
-      }
-
-      .legend li {
-        display: flex;
-        gap: 10px;
-        padding: 7px 0;
-        border-bottom: 1px solid rgba(0, 255, 255, 0.18);
-      }
-
-      .key {
-        flex: 0 0 58px;
-        color: var(--ink);
-        border: 1px solid rgba(0, 255, 255, 0.5);
-        border-radius: 4px;
-        padding: 1px 0;
-        text-align: center;
-        font-size: 12px;
-        letter-spacing: 0.06em;
-      }
-
-      header {
-        margin-bottom: 24px;
-      }
-
-      h1 {
-        margin: 0;
-        font-size: clamp(32px, 9vw, 56px);
-        letter-spacing: 0.18em;
-        font-weight: 700;
-      }
-
-      .sub {
-        margin: 8px 0 0;
-        color: var(--ink);
-        letter-spacing: 0.14em;
-        font-size: 13px;
-        text-transform: uppercase;
-      }
-
-      #game {
-        width: 100%;
-        aspect-ratio: 4 / 3;
-        background: #000;
-      }
-
-      h2 {
-        margin: 40px 0 12px;
-        font-size: 18px;
-        letter-spacing: 0.2em;
-        text-transform: uppercase;
-        color: var(--ink);
-        font-weight: 700;
-      }
-
-      a {
-        color: var(--ink);
-      }
-    </style>
+    <link rel="stylesheet" href="../css/site.css" />
   </head>
   <body>
-    <main>
-      <header>
-        <h1>surfize</h1>
-        <p class="sub">Sega Mega Drive</p>
-      </header>
-
-      <div class="stage">
-        <div id="game"></div>
-
-        <aside class="pad">
-          <h2 style="margin-top: 0">Controles</h2>
-          <svg viewBox="0 0 300 170" role="img" aria-labelledby="padT">
-            <title id="padT">
-              Mando con las teclas del teclado sobre cada boton
-            </title>
-            <g fill="none" stroke="#00ffff" stroke-width="2">
-              <rect x="6" y="26" width="288" height="116" rx="50" />
-              <path
-                d="M62 44 h26 v26 h26 v26 h-26 v26 h-26 v-26 h-26 v-26 h26 z"
-              />
-              <circle cx="178" cy="100" r="21" />
-              <circle cx="222" cy="84" r="21" />
-              <circle cx="266" cy="68" r="21" />
-            </g>
-            <g
-              text-anchor="middle"
-              font-family="ui-monospace, Menlo, Consolas, monospace"
-            >
-              <g font-size="13" fill="#93a3a3">
-                <text x="75" y="60">&#9650;</text>
-                <text x="75" y="118">&#9660;</text>
-                <text x="48" y="89">&#9664;</text>
-                <text x="102" y="89">&#9654;</text>
-              </g>
-              <g font-size="19" font-weight="700" fill="#ffffff">
-                <text x="178" y="107">A</text>
-                <text x="222" y="91">S</text>
-                <text x="266" y="75">D</text>
-              </g>
-              <g font-size="10" fill="#93a3a3">
-                <text x="178" y="134">A</text>
-                <text x="222" y="118">B</text>
-                <text x="266" y="102">C</text>
-              </g>
-            </g>
-          </svg>
+    <div class="body-wrap">
+      <a href="../"><img class="logo" src="../images/sc_anim_glitch-2.gif" alt="Screen Implosion" width="210" height="127" /></a>
+      <ul class="nav">
+        <li><a href="../arena/">ARENA</a></li>
+        <li><a href="../surfize/" class="selected">SURFIZE</a></li>
+        <li><a href="../desert/">DESERT PEEKABOO</a></li>
+        <li><a href="../downhill/">DOWNHILL*</a></li>
+        <li><a href="../output/">OUTPUT</a></li>
+      </ul>
+      <div class="three-columns play">
+        <div class="centro">
+          <div class="screen"><div id="game"></div></div>
+          <div class="pad">
+          <img src="../images/mega-controller-cut.png" alt="Mando de Mega Drive" width="414" height="317" decoding="async" />
+          <p class="pad-keys">Teclas A · S · D = botones A · B · C</p>
 
           <ul class="legend">
             <li>
@@ -353,9 +188,26 @@
               <span>move</span>
             </li>
           </ul>
-        </aside>
+          </div>
+        </div>
+        <div class="side-menu">
+          <h1>SURFIZE MEGA DRIVE</h1>
+          <p lang="es">Surfize, el arcade lo-fi de Screen Implosion, portado a Sega Mega Drive. Juégalo gratis en el navegador con teclado, mando o controles táctiles.</p>
+    <div class="footer">
+      <h3>SCREEN IMPLOSION</h3>
+      <p>Screen Implosion is a games label and producer of classic arcade games with a contemporary twist. Screen Implosion was founded in 2015 in Berlin.</p>
+      <!--
+      <h3>SUBSCRIBE NOW</h3>
+      <form>
+        <label><input type="text" name="name" placeholder="your name"></label>
+        <input type="submit" value="Submit">
+      </form>
+      -->
+      <p>news, chronicles and easter eggs!!</p>&copy; 2026 SCREEN IMPLOSION
+    </div>
+        </div>
       </div>
-    </main>
+    </div>
 
     <script>
       EJS_player = "#game";

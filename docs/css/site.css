@@ -283,3 +283,70 @@ img, video { height: auto; }
   border: 0;
   display: block;
 }
+
+/* --- juego en el navegador (/ovni/, /surfize-mega/) ----------------------- */
+/* El emulador va donde las demás páginas llevan el vídeo. 320x224: 4:3. */
+/* La proporción va en el envoltorio: EmulatorJS le pone height: 100% a
+   #game. */
+.screen {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+}
+
+#game {
+  width: 100%;
+  height: 100%;
+  background: black;
+  text-align: left;
+}
+
+.pad { max-width: 360px; margin: 1.5em auto 0; text-align: left; }
+/* El mando es negro sobre fondo negro: un halo claro le recorta la silueta.
+   .centro .pad img, más específica que .centro img. */
+.centro .pad img {
+  width: 100%;
+  display: block;
+  filter: drop-shadow(0 0 1px rgba(255, 255, 255, 0.55))
+          drop-shadow(0 0 18px rgba(255, 255, 255, 0.18));
+}
+
+.pad-keys { text-align: center; color: darkgrey; padding-bottom: 0; }
+
+.legend { margin-top: 1em; font-size: 0.8em; font-weight: 200; }
+
+.legend li {
+  display: flex;
+  gap: 10px;
+  padding: 7px 0;
+  border-bottom: 1px solid #333;
+}
+
+.legend .key {
+  flex: 0 0 64px;
+  border: 1px solid grey;
+  border-radius: 3px;
+  text-align: center;
+}
+
+/* En pantallas estrechas, en una columna y con el juego alto: EmulatorJS
+   dibuja su mando táctil DENTRO del contenedor, y sobre uno 4:3 taparía
+   medio juego. El contenido se ajusta sin deformarse y pegado arriba. */
+@media (max-width: 900px) {
+  .three-columns.play { flex-direction: column; align-items: stretch; }
+  .play .centro, .play .side-menu { flex: none; }
+
+  .screen {
+    aspect-ratio: auto;
+    height: calc(100vh - 92px);
+    height: calc(100dvh - 92px);
+  }
+
+  #game .ejs_canvas { object-fit: contain; object-position: top; }
+
+  #game .ejs_virtualGamepad_left,
+  #game .ejs_virtualGamepad_right { bottom: 16px; }
+}
+
+/* "Inspirado em" y el logo, en la columna lateral de /ovni. */
+.inspired { margin-top: 2em; }
+.inspired img { display: block; width: 100%; max-width: 207px; height: auto; margin-top: 0.8em; }
